@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b162a"><title>NFL Player Tracker · V1.1</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f4f1"><title>NFL Player Tracker · V1.3</title>
 <style>
 :root{color-scheme:dark;--navy:#0b162a;--surface:#111f37;--deep:#071022;--ink:#fff;--muted:#a9b9cf;--line:#2a3a55;--blue:#4d8ac7;--orange:#c83803;--softOrange:#ff9a72;--gray:#929292}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#223957 0,transparent 52%),var(--navy);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1280px;margin:auto;padding:28px clamp(15px,4vw,48px) 36px}.mast{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:19px;border-bottom:1px solid var(--line);margin-bottom:22px}.brand{display:flex;gap:11px;align-items:center;font-size:18px;font-weight:900;letter-spacing:.035em}.mark{border-left:4px solid var(--softOrange);padding-left:10px}.tag,.eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.tag{border:1px solid var(--line);padding:5px 9px;border-radius:6px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}h1{font-size:clamp(31px,5vw,57px);line-height:1.03;margin:3px 0 8px;letter-spacing:-.045em}h2{font-size:22px;margin:0;font-weight:850}p{margin:0}.sub,.foot,.hint{color:var(--muted)}.next{max-width:42%;padding:9px 14px;border-radius:10px;background:#1a2a45;border:1px solid var(--line);font-weight:750}.next .eyebrow{display:block;color:var(--softOrange)}.panel{border:1px solid var(--line);border-radius:15px;background:var(--surface);padding:16px;margin:12px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label>span{display:block;margin:0 0 5px}.controls label>span{font-weight:750}select,input,button{font:inherit}select{width:100%;min-height:44px;background:#0d192e;color:var(--ink);border:1px solid #8a4a3a;border-radius:8px;padding:8px 9px;font-size:16px}.controlrow{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:16px;align-items:end;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.threshold{display:flex;align-items:center;gap:7px}input[type=range]{flex:1;min-width:65px;width:100%;accent-color:#68a6e2}input[type=number]{width:64px;text-align:center;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:6px;min-height:38px;font-size:16px}button.step{cursor:pointer;background:#253651;color:white;border:1px solid var(--line);border-radius:6px;width:38px;height:38px;font-weight:900}.check{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:650}.check span{margin:0}input[type=checkbox]{accent-color:#68a6e2;min-width:18px;height:18px}.chartHead{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:8px}.legend{display:flex;gap:10px;flex-wrap:wrap;color:#e2ebf8;font-size:12px;align-items:center}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px}.legend .b{background:var(--blue)}.legend .o{background:var(--orange)}.legend .g{background:var(--gray)}.scroll{overflow:auto;overscroll-behavior-inline:contain;margin-top:10px;border-radius:9px;background:var(--deep)}.scroll svg{width:100%;min-width:1050px;height:auto;display:block}.touch{display:none}.indicator{margin:8px 0;color:var(--muted);font-size:12px}.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.rate{padding:10px;border:1px solid var(--line);background:var(--deep);border-radius:8px}.rate strong{font-size:18px;color:#86b8ed}.rate .under{color:#ff9a72}.rate div{display:flex;justify-content:space-between;gap:6px}.stats{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:12px;color:var(--muted);font-size:13px}.stats b{color:var(--ink)}details summary{cursor:pointer;font-weight:750}table{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}th{color:#c5d5eb}a{color:#a9d4ff}.foot{font-size:12px;margin-top:16px}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #97d0ff;outline-offset:2px}.sr{position:absolute;left:-9999px}.weekNew{color:var(--softOrange)}
 @media(max-width:690px){.hero{display:block}.next{margin-top:10px;max-width:100%}.controls{grid-template-columns:1fr 1fr}.controls label:nth-child(3){grid-column:1/-1}.controlrow{grid-template-columns:1fr;gap:6px}.touch{display:block}.rates{grid-template-columns:1fr}.mast{margin-bottom:14px}.panel{padding:12px}.tag{font-size:9px}.brand{font-size:14px}.scroll svg{min-width:1020px}}
@@ -7,15 +7,22 @@
 @media(max-width:690px){.themeChoice{align-items:end;gap:0;flex-direction:column}.themeChoice label{font-size:10px}.themeChoice select{max-width:112px}.tag{display:none}.rates{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rate{padding:7px 5px}.rate .eyebrow{font-size:10px}.rate .defrate{font-size:10px}.scroll svg{min-width:0}}
 /* Favorite Team brand layer. Load after the core tracker CSS. */
 :root {
-  --theme-primary:#0b1c3a;--theme-secondary:#e64100;--theme-accent:#ff9a72;
-  --theme-hit-text:#86b8ed;--theme-miss-text:#ff9a72;--theme-focus:#97d0ff;
-  --theme-glow:#223957;--theme-panel-raised:#1a2a45;--theme-highlight:#273247;
+  color-scheme:light;
+  --navy:#f5f4f1;--surface:#fff;--deep:#fff;--ink:#20252b;--muted:#505862;
+  --line:#d9d8d4;--blue:#286a9d;--orange:#b64022;--softOrange:#a9360e;
+  --theme-primary:#0b1c3a;--theme-secondary:#e64100;--theme-accent:#a9360e;
+  --theme-hit-text:#235777;--theme-miss-text:#9a381e;--theme-focus:#a9360e;
+  --theme-panel-raised:#fcf4f0;--theme-highlight:#fff0e9;--chart-grid:#e5e3df;
 }
-body {background:radial-gradient(ellipse at 81% 0%,var(--theme-glow) 0,transparent 57%),var(--navy);}
+body {background:var(--navy)}
 .brand .mark {border-color:var(--theme-accent)}
-.next, button.step {background:var(--theme-panel-raised)}
-select {background:var(--deep);border-color:var(--theme-accent)}
-input[type=range], input[type=checkbox] {accent-color:var(--blue)}
+.next {background:var(--theme-panel-raised)}
+button.step {background:var(--theme-panel-raised);color:var(--ink);border-color:#98958e}
+select, #favoriteTeam, input[type=number] {background:var(--surface);border-color:#98958e}
+.tabs .tabbtn[aria-selected=true] {background:var(--theme-panel-raised);border-color:var(--theme-accent);color:var(--theme-accent)}
+input[type=range], input[type=checkbox] {accent-color:var(--theme-accent)}
+.legend, th {color:var(--muted)}
+.rate {background:var(--navy)}
 .rate strong {color:var(--theme-hit-text)}
 .rate .under {color:var(--theme-miss-text)}
 a {color:var(--theme-hit-text)}
@@ -44,7 +51,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   .themeChoice > select, #favoriteTeam {flex:1;min-width:0;min-height:44px;max-width:100%}
 }
 
-</style></head><body><main><header class="mast"><div class="brand"><span class="mark">NFL PLAYER TRACKER</span></div><div class="tag">2026 · V1.2</div><div class="themeChoice"><label for="favoriteTeam">Favorite Team</label><select id="favoriteTeam" aria-label="Favorite Team colors"></select></div></header>
+</style></head><body><main><header class="mast"><div class="brand"><span class="mark">NFL PLAYER TRACKER</span></div><div class="tag">2026 · V1.3</div><div class="themeChoice"><label for="favoriteTeam">Favorite Team</label><select id="favoriteTeam" aria-label="Favorite Team colors"></select></div></header>
 <nav class="tabs" role="tablist" aria-label="Tracker views"><button type="button" id="statsTab" class="tabbtn" role="tab" aria-controls="statsPanel" aria-selected="true">Player Tracker</button><button type="button" id="weatherTab" class="tabbtn" role="tab" aria-controls="weatherPanel" aria-selected="false">Weather</button></nav>
 <div id="statsPanel" role="tabpanel" aria-labelledby="statsTab">
 <section class="hero"><div><div class="eyebrow" id="seriesKicker"></div><h1 id="player"></h1><p class="sub" id="intro"></p></div><div class="next" id="next"></div></section>
@@ -126,12 +133,12 @@ function render(){
  const graph=svg("svg",{viewBox:"0 0 "+width+" "+H,style:"min-width:"+width+"px",role:"img","aria-label":selected[1]+" "+m[0]+" versus "+(opponent||"no upcoming opponent")});
  rows.forEach((r,i)=>{let x=x0+i*step;if(r.next)graph.append(svg("rect",{x:x-28,y:12,width:56,height:288,fill:"var(--theme-highlight,#273247)",stroke:"var(--theme-accent,#ce693e)","stroke-width":1,rx:5}));});
  let ticks=[...new Set([ymin,0,Math.round(ymax/2),Math.round(ymax)])].sort((a,b)=>a-b);
- ticks.forEach(v=>{graph.append(svg("line",{x1:80,x2:end,y1:y(v),y2:y(v),stroke:"#283750"}));graph.append(svg("text",{x:70,y:y(v)+4,"text-anchor":"end",fill:"#a9b9cf","font-size":12},v));});
- graph.append(svg("line",{x1:82,x2:end,y1:y(threshold),y2:y(threshold),stroke:"#e4b288","stroke-width":1.3,"stroke-dasharray":"5 5"}));
+ ticks.forEach(v=>{graph.append(svg("line",{x1:80,x2:end,y1:y(v),y2:y(v),stroke:"var(--chart-grid)"}));graph.append(svg("text",{x:70,y:y(v)+4,"text-anchor":"end",fill:"var(--muted)","font-size":12},v));});
+ graph.append(svg("line",{x1:82,x2:end,y1:y(threshold),y2:y(threshold),stroke:"var(--theme-accent)","stroke-width":1.3,"stroke-dasharray":"5 5"}));
  function label(attrs,txt){graph.append(svg("text",attrs,txt))}
- label({x:11,y:248,fill:"#a9b9cf","font-size":11},"WEEK");
- label({x:11,y:273,fill:"#a9b9cf","font-size":11},"PLAYER");
- if(sdef)label({x:11,y:293,fill:"#a9b9cf","font-size":11},(opponent||"DEF")+" DEF");
+ label({x:11,y:248,fill:"var(--muted)","font-size":11},"WEEK");
+ label({x:11,y:273,fill:"var(--muted)","font-size":11},"PLAYER");
+ if(sdef)label({x:11,y:293,fill:"var(--muted)","font-size":11},(opponent||"DEF")+" DEF");
  rows.forEach((r,i)=>{
   let x=x0+i*step;
   [[r.p,sdef&&opponent?-12:0,r.p>=threshold?"var(--blue)":"var(--orange)","Player"],[sdef?r.d:null,12,"var(--gray)","Defense"]].forEach(([v,dx,fill,kind])=>{
@@ -139,12 +146,12 @@ function render(){
    const at=y(v),zero=y(0);
    const bar=svg("rect",{x:x+dx-9,y:Math.min(at,zero)-(v===0?1:0),width:18,height:Math.max(2,Math.abs(zero-at)),fill,rx:2});
    bar.append(svg("title",{},kind+" • Week "+r.w+": "+v));graph.append(bar);
-   label({x:x+dx,y:at+(v<0?14:-6),"text-anchor":"middle",fill:"#fff","font-weight":850,"font-size":12},v);
+   label({x:x+dx,y:at+(v<0?14:-6),"text-anchor":"middle",fill:"var(--ink)","font-weight":850,"font-size":12},v);
   });
   let l=r.status.includes("bye")?"BYE":r.opp||"—";
-  label({x,y:248,"text-anchor":"middle","font-size":12,fill:r.next?"#ff9a72":"#c2d0e5","font-weight":750},r.w);
-  label({x,y:273,"text-anchor":"middle","font-size":12,fill:"#fff","font-weight":750},l);
-  if(sdef)label({x,y:293,"text-anchor":"middle","font-size":12,fill:"#b5c1d4"},r.defOpp||((data.W[opponent]?.[r.w]?.[1]==="BYE")?"BYE":"—"));
+  label({x,y:248,"text-anchor":"middle","font-size":12,fill:r.next?"var(--theme-accent)":"var(--muted)","font-weight":750},r.w);
+  label({x,y:273,"text-anchor":"middle","font-size":12,fill:"var(--ink)","font-weight":750},l);
+  if(sdef)label({x,y:293,"text-anchor":"middle","font-size":12,fill:"var(--muted)"},r.defOpp||((data.W[opponent]?.[r.w]?.[1]==="BYE")?"BYE":"—"));
   const hit=svg("rect",{x:x-28,y:12,width:56,height:288,fill:"transparent",tabindex:0,role:"button","aria-label":"Week "+r.w});
   const pick=()=>$("point").textContent="Week "+r.w+" · "+l+" · "+(num(r.p)?r.p+" "+m[0]:statusNames[r.status]||"No recorded value")+(sdef&&opponent?" · "+opponent+" defense "+(r.defOpp||"")+" : "+(num(r.d)?r.d:"—"):"");
   hit.addEventListener("click",pick);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
@@ -212,13 +219,13 @@ defaults();
     return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
   }).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0);
   const contrast = (a,b) => (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-  function lift(color,bg,ratio) {
+  function darken(color,bg,ratio) {
     if(contrast(color,bg)>=ratio) return color;
     for(let i=1;i<=20;i++) {
-      const candidate=mix(color,"#ffffff",i/20);
+      const candidate=mix(color,"#151515",i/20);
       if(contrast(candidate,bg)>=ratio) return candidate;
     }
-    return "#ffffff";
+    return "#151515";
   }
   function hs(hex) {
     const [r,g,b]=RGB(hex).map(c=>c/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo;
@@ -230,25 +237,23 @@ defaults();
   const warm = color => {const [h,s]=hs(color);return s>=.4&&(h<=60||h>=330);};
   function vars(team) {
     const [primary,secondary]=palette[team];
-    const bg=mix("#071120",primary,.29);
-    const deep=mix("#061024",primary,.14);
-    const surface=mix("#0e1a2c",primary,.24);
-    const brand=lum(secondary)<.025?primary:secondary;
-    const hitSeed=[primary,secondary].find(cool)||"#418bc9";
-    const missSeed=[secondary,primary].find(warm)||"#d95c35";
-    // Do not allow nearly white/silver franchise swatches to become a player bar.
-    // Cool/warm semantics stay unchanged for every team. Gray is always reserved for defense.
-    const highlight=mix(deep,brand,.14);
-    const hit=lift(lift(hitSeed,deep,4.1),highlight,3), miss=lift(lift(missSeed,deep,4.1),highlight,3);
-    const bright=lift(brand,surface,5.5);
+    const background="#f5f4f1", surface="#ffffff", chart="#ffffff";
+    const ink="#20252b", muted="#505862";
+    const brand=[secondary,primary].find(c=>hs(c)[1]>=.22 && lum(c)>.04)
+      ||[primary,secondary].find(c=>hs(c)[1]>=.22)||primary;
+    const hitSeed=[primary,secondary].find(cool)||"#286a9d";
+    const missSeed=[secondary,primary].find(warm)||"#b64022";
+    const raised=mix(surface,brand,.065);
+    const hit=darken(hitSeed,chart,4.5), miss=darken(missSeed,chart,4.5);
+    const accent=darken(brand,raised,5);
     return {
-      "--navy":bg,"--surface":surface,"--deep":deep,
-      "--ink":"#f7faff","--muted":lift("#adbbd0",surface,5),
-      "--line":mix(surface,brand,.29),"--blue":hit,"--orange":miss,"--softOrange":bright,"--gray":"#929292",
-      "--theme-primary":primary,"--theme-secondary":secondary,"--theme-accent":bright,
-      "--theme-hit-text":lift(hit,surface,6),"--theme-miss-text":lift(miss,surface,6),
-      "--theme-focus":lift(hit,surface,7),"--theme-glow":mix(bg,primary,.57),
-      "--theme-panel-raised":mix(surface,brand,.13),"--theme-highlight":highlight
+      "--navy":background,"--surface":surface,"--deep":chart,
+      "--ink":ink,"--muted":muted,
+      "--line":"#d9d8d4","--blue":hit,"--orange":miss,"--softOrange":accent,"--gray":"#929292",
+      "--theme-primary":primary,"--theme-secondary":secondary,"--theme-accent":accent,
+      "--theme-hit-text":darken(hit,surface,6),"--theme-miss-text":darken(miss,surface,6),
+      "--theme-focus":darken(brand,background,5),
+      "--theme-panel-raised":raised,"--theme-highlight":mix(chart,brand,.09)
     };
   }
   function stored() { try { return window.localStorage.getItem(KEY); } catch (_) { return null; } }
@@ -362,14 +367,14 @@ defaults();
   #weatherPanel .wx-top{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:0}
   #weatherPanel .wx-match{font-size:1.16rem;font-weight:900;margin:0}
   #weatherPanel .wx-match span{color:var(--muted,#a9b9cf);font-size:.86rem;font-weight:600;padding:0 4px}
-  #weatherPanel .wx-kick{font-size:.76rem;color:#c9d9ef;text-align:right;font-weight:750}
+  #weatherPanel .wx-kick{font-size:.76rem;color:var(--muted);text-align:right;font-weight:750}
   #weatherPanel .wx-venue{color:var(--muted,#a9b9cf);font-size:.78rem;margin:2px 0 9px}
-  #weatherPanel .wx-roof{display:inline-block;border-radius:4px;border:1px solid var(--line,#2a3a55);font-size:.72rem;color:#d2e3fc;line-height:1.25;padding:3px 5px}
+  #weatherPanel .wx-roof{display:inline-block;border-radius:4px;border:1px solid var(--line,#2a3a55);font-size:.72rem;color:var(--muted);line-height:1.25;padding:3px 5px}
   #weatherPanel .wx-hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
   #weatherPanel .wx-hour{padding:6px 4px;min-height:114px;background:var(--surface,#111f37);border-radius:7px;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:start}
-  #weatherPanel .wx-hour h4{font-size:.72rem;letter-spacing:.02em;margin:0 0 3px;color:#d1dbec}
+  #weatherPanel .wx-hour h4{font-size:.72rem;letter-spacing:.02em;margin:0 0 3px;color:var(--muted)}
   #weatherPanel .wx-hour strong{font-size:1.06rem;display:block}
-  #weatherPanel .wx-hour span{display:block;font-size:.73rem;line-height:1.3;color:#c9d9ef}
+  #weatherPanel .wx-hour span{display:block;font-size:.73rem;line-height:1.3;color:var(--muted)}
   #weatherPanel .wx-hour .wx-wind{margin-top:4px}
   #weatherPanel .wx-card .wx-reason{margin:8px 0 0;min-height:2.5em}
   #weatherPanel a{text-underline-offset:2px}
