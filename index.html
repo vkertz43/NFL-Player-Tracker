@@ -206,7 +206,7 @@ nav.tabs>.tabbtn{white-space:nowrap}
 </style><style>.streak-color-key{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;margin:0 0 8px}.streak-color-key span{border-radius:4px;padding:2px 6px}</style><style>.streak-team-picker,.streak-player-picker{width:100%}.streak-team-picker{grid-column:1;grid-row:1}.streak-player-picker{grid-column:2;grid-row:1}.manual-games .streak-game{cursor:default}</style><style id="full-width-tracker-tabs">
 nav.tabs[role="tablist"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:clamp(5px,1.4vw,12px)}
 nav.tabs[role="tablist"]>.tabbtn{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.2;min-width:0;min-height:clamp(48px,7vw,58px);font-size:clamp(.88rem,2.4vw,1.08rem);font-weight:800;padding:8px 4px}
-</style></head><body><main><header class="mast"><div class="brand"><span class="mark">NFL PLAYER TRACKER</span></div><div class="tag">2026 · V1.8</div></header>
+</style></head><body><main><header class="mast"><div class="brand"><span class="mark">NFL PLAYER TRACKER</span></div><div class="tag">2026 · V1.9</div></header>
 <nav class="tabs" role="tablist" aria-label="Tracker views"><button type="button" id="weatherTab" class="tabbtn" role="tab" aria-controls="weatherPanel" aria-selected="true">Weather</button><button type="button" id="streakTab" class="tabbtn" role="tab" aria-controls="streakPanel" aria-selected="false">Hit Streaks</button><button type="button" id="statsTab" class="tabbtn" role="tab" aria-controls="statsPanel" aria-selected="false">Player Stats</button></nav>
 <div id="statsPanel" role="tabpanel" aria-labelledby="statsTab" hidden>
 <section class="panel" aria-label="Tracker controls"><div class="controls"><label><span>1. NFL team</span><select id="team"></select></label><label><span>2. Statistic</span><select id="metric"></select></label><label><span>3. Depth chart player</span><select id="role"></select></label></div>
@@ -770,6 +770,8 @@ defaults();
   function roofText(v,row){
     const base=v?.[3], r=String(row.roof||"").toLowerCase();
     if(base==="retractable"){
+      if(canonical(row.home_team)==="ATL"&&row.start===1796580000000)return "Retractable roof · closed (stadium announcement)";
+      if(canonical(row.home_team)==="ARI"&&row.start===1796591100000)return "Retractable roof · expected open (team report)";
       if(r==="closed")return "Retractable roof · schedule lists closed";
       if(r==="open")return "Retractable roof · schedule lists open";
       return "Retractable roof · game status unconfirmed";
@@ -838,7 +840,7 @@ defaults();
   }
   async function forecast(v,targets){
     const lat=v[1].toFixed(4),lon=v[2].toFixed(4),now=Date.now();
-    const key=`tracker-weather/1/${lat}/${lon}/${targets[0]}`;
+    const key=`tracker-weather/2/${lat}/${lon}/${targets[0]}`;
     const hit=cacheRead(key);if(hit)return hit;
     let n=null;
     // NWS coverage includes continental US; no call outside its service area.
@@ -903,6 +905,16 @@ defaults();
     if(!ts)return row.start<=now?"Pregame check window ended":"No further pregame checks";
     return "Next check · "+new Intl.DateTimeFormat("en-US",{timeZone:c[0],hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(ts)+" (stadium time)";
   }
+  const pregame={"injuries":{"DET":{"Out":["RB Isiah Pacheco (back)","LB Malcolm Rodriguez (ankle)","CB Ennis Rakestraw Jr. (shoulder)"],"Questionable":["G Tate Ratledge (knee)","DE Derrick Moore (ankle)","EDGE D.J. Wonnum (back)","S Brian Branch (shoulder)"]},"ATL":{"Out":["WR Jahan Dotson (hamstring)","DB Billy Bowman Jr. (hamstring)"],"Doubtful":["LB Divine Deablo (hamstring)"],"Questionable":["QB Michael Penix Jr. (back)","WR Zachariah Branch (hamstring)","G Matthew Bergeron (back)","S DeMarcco Hellams (foot)"]},"JAX":{"Out":["RB Bhayshul Tuten (ankle, foot)","WR Parker Washington (shoulder)","TE Brenton Strange (concussion)","G Wyatt Milum (concussion)"],"Questionable":["G Patrick Mekari (back)","S Kaevon Merriweather (foot)","S Caleb Ransaw (hamstring)"]},"CHI":{"Out":["TE Colston Loveland (knee)"],"Questionable":["TE Hayden Large (abdomen)","OL Darnell Wright (calf)","DB Kyler Gordon (shoulder)"]},"CIN":{"Out":["LB Demetrius Knight Jr. (knee)"],"Questionable":["QB Joe Burrow (ankle)","WR Tee Higgins (hamstring)"]},"CLE":{"Out":["WR Malachi Corley (quad)","DE Derek Barnett (hamstring)"],"Questionable":["WR Denzel Boston (quad)"]},"GB":{"Questionable":["RB Josh Jacobs (finger)","WR Matthew Golden (ankle)","WR Christian Watson (concussion/rib)","TE Jonnu Smith (glute)","G Kevin Zeitler (back/ankle)","DT Jonathan Ford (calf)","EDGE Lukas Van Ness (toe)","LB Zaire Franklin (shin)","CB Keisean Nixon (foot)","S Javon Bullard (neck)"]},"NO":{"Out":["QB Tyler Shough (shoulder)"],"Questionable":["CB Martin Emerson (shin)","CB Quincy Riley (back)"]},"SF":{"Out":["WR Deebo Samuel (shoulder)"],"Questionable":["QB Mac Jones (ankle)","WR Mike Evans (Achilles)","G Dominick Puni (knee)","DT DeForest Buckner (stinger)"]},"NYG":{"Out":["RB Cam Skattebo (calf)","DB Tavierre Thomas (hamstring)"],"Doubtful":["RB Tyrone Tracy Jr. (hamstring)"],"Questionable":["WR Malik Nabers (heel)","OL Francis Mauigoa (neck)","OLB Abdul Carter (neck)","CB Deonte Banks (hamstring)","CB Korie Black (groin)"]},"LAC":{"Out":["RB Kimani Vidal (knee)","WR Derius Davis (concussion)","WR Brenen Thompson (hamstring)","G Logan Taylor (concussion)","LB Daiyan Henley (knee)"],"Questionable":["QB Justin Herbert (concussion)","WR Tre Harris (back)","TE David Njoku (shoulder)","OT Travis Burke (shoulder)","OLB Bud Dupree (illness)","CB Tarheeb Still (ankle)"]},"TB":{"Out":["CB Josh Hayes (knee)","S Antoine Winfield Jr. (ankle)"],"Questionable":["WR Jalen McMillan (knee/calf)"]},"WAS":{"Out":["WR Luke McCaffrey (neck)","WR Antonio Williams (knee)","LB Ale Kaho (hamstring)","CB Amik Robertson (ankle)"],"Questionable":["C Lucas Patrick (back)"]},"TEN":{"Out":["WR Chimere Dike (shoulder)","OT Dan Moore Jr. (biceps)","G Jackson Slater (foot)","G Chandler Zavala (hamstring)"],"Questionable":["WR Carnell Tate (shoulder, neck)","G Fernando Carmona (ankle)","DE John Franklin-Myers (back, foot)","CB Alontae Taylor (neck)","S Terrell Burgess (knee)"]},"PHI":{"Out":["RB Tank Bigsby (abdomen)","TE Dallas Goedert (shoulder)","CB Jonathan Jones (ankle)","S Marcus Epps (foot)"],"Questionable":["WR DeVonta Smith (abdomen)"]},"ARI":{"Out":["QB Carson Beck (back)","RB Bam Knight (back)","RB Jeremiyah Love (ankle)","LB Cody Simon (shoulder)"],"Questionable":["G Jon Gaines II (ankle)","OLB Zaven Collins (hip)","OLB Eku Leota (ribs)","CB Max Melton (foot)"]},"MIA":{"Out":["WR Jared Wayne (quad)","OT Austin Jackson (elbow/knee)","P Bradley Pinion (right groin)"],"Questionable":["C Aaron Brewer (shoulder)","LB Willie Gay Jr. (neck)","CB Julius Brents (neck/shoulder)","S Zayne Anderson (neck)"]},"DEN":{"Out":["TE Caleb Lohner (foot)"],"Questionable":["RB RJ Harvey (knee)"]},"CAR":{"Questionable":["TE Feleipe Franks (wrist)","OT Monroe Freeling (knee)","OT Rasheed Walker (groin)","LB Bobby Okereke (foot)"]},"MIN":{"Out":["LB Blake Cashman (back)","CB Isaiah Rodgers (thigh)"],"Questionable":["WR Jordan Addison (thumb)","WR Myles Price (groin)","OT Christian Darrisaw (shoulder)"]},"BUF":{"Questionable":["DL T.J. Sanders (shoulder)","CB Christian Benford (groin)"]},"NE":{"Out":["QB Drake Maye (fibula)","DT Christian Barmore (knee)","CB Carlton Davis (knee)"],"Questionable":["WR Romeo Doubs (shoulder)","OT Will Campbell (ankle)","G Alijah Vera-Tucker (hamstring)","C Jared Wilson (elbow)","LB Christian Elliss (foot)","CB Charles Woods (ankle)"]},"HOU":{"Out":["WR Kayshon Boutte (hip)","WR Nikko Remigio (concussion)","DE Danielle Hunter (hamstring)","LB Jake Hansen (back)","LB Jake Hummel (abdomen/groin)"],"Questionable":["WR Tank Dell (shoulder)","WR Marvin Harrison Jr. (hamstring)"]},"PIT":{"Out":["LB Jack Sawyer (knee)","CB Brandin Echols (quad)"],"Questionable":["WR Michael Pittman (foot)","TE Pat Freiermuth (illness)","G Gennings Dunker (knee)"]}},"modified":"2026-12-06T00:31:41.468Z","inactives":{}};
+  function report(g){
+    const clubs=[canonical(g.away_team),canonical(g.home_team)];
+    if(!verifiedChecks[clubs[1]+"|"+g.start])return "";
+    return `<details style="margin-top:8px;font-size:.83rem"><summary style="font-weight:750;cursor:pointer">Injury report &amp; inactives</summary>
+      ${clubs.map(t=>`<p><b>${safe(t)}</b></p><ul>${Object.entries(pregame.injuries[t]||{}).map(([k,v])=>`<li><b>${safe(k)}:</b> ${v.map(safe).join("; ")}</li>`).join("")}</ul>`).join("")}
+      <p>${clubs.map(t=>{const r=pregame.inactives[t];return r?`<b>${safe(t)} official inactives:</b> ${r.names.map(safe).join(", ")} <a href="${safe(r.source)}" rel="noopener" target="_blank">Source</a>`:`<b>${safe(t)}:</b> Official inactives not yet verified.`}).join("<br>")}</p>
+      <p><a href="https://www.nfl.com/news/nfl-week-13-injury-report-2026-season" rel="noopener" target="_blank">NFL injury report</a> · NFL update: ${safe(niceStamp.format(new Date(pregame.modified)))}</p>
+      </details>`;
+  }
   async function renderWeather(){
     const panel=document.getElementById("weatherPanel");
     if(!panel)return;
@@ -917,7 +929,7 @@ defaults();
       const v=matchVenues(g),reason=blankReason(v,g,now);
       return {g,v,reason,times:[g.start,g.start+HOUR,g.start+2*HOUR],id:`wx-game-${stamp}-${i}`};
     });
-    panel.innerHTML=style+`<div class="wx-head"><div><div class="eyebrow">NFL kickoff forecast</div><h2>Game Weather</h2><p class="wx-intro">Away on the left, home on the right. Kickoff and forecast hours are Eastern. Pregame checks use stadium time and report in chat.</p></div>${selector}</div>
+    panel.innerHTML=style+`<div class="wx-head"><div><div class="eyebrow">NFL kickoff forecast</div><h2>Game Weather</h2><p class="wx-intro">Away on the left, home on the right. Kickoff and forecast hours are Eastern. Pregame check times use stadium time. Injury reports are under each Sunday matchup.</p></div>${selector}</div>
       ${games.length?`<div class="wx-grid">${games.map(({g,v,reason,times,id})=>
         `<article id="${id}" class="wx-card"><header class="wx-top"><h3 class="wx-match">${safe(canonical(g.away_team))}<span> @ </span>${safe(canonical(g.home_team))}</h3>
         <time class="wx-kick" datetime="${safe(new Date(g.start).toISOString())}">${safe(niceDay.format(g.start))} · ${safe(niceHour.format(g.start))} ET</time></header>
@@ -925,7 +937,7 @@ defaults();
         <div class="wx-roof">${safe(roofText(v,g))}</div>
         <p class="wx-next-check">${safe(nextKickoffCheck(g,now))}</p>
         <div class="wx-hours" aria-label="Temperature, precipitation probability and wind for kickoff and the following two hours">${markupHours(times)}</div>
-        <p class="wx-reason" role="status">${safe(reason||"Loading live forecast…")}</p></article>`).join("")}</div>`:
+        <p class="wx-reason" role="status">${safe(reason||"Loading live forecast…")}</p>${report(g)}</article>`).join("")}</div>`:
         `<div class="panel wx-intro">No upcoming regular-season games in the loaded schedule.</div>`}
       <p class="wx-note">Forecasts are outdoors at the venue, not inside stadiums. Each column uses the forecast hour that contains the listed time. Source: National Weather Service when available; <a href="${OPEN_METEO}" target="_blank" rel="noopener">Open‑Meteo</a> otherwise. An em dash means unavailable, not zero.</p>`;
     panel.querySelector("#wx-week")?.addEventListener("change",e=>{selection=Number(e.target.value);renderWeather();});
@@ -1000,13 +1012,13 @@ function render(){
  const pool=groupPool.filter(t=>t.eligible);
  const qualifies=t=>t.count*100>=min*t.sample.length;
  const matched=picked?groupPool:pool.filter(qualifies).sort((a,b)=>b.run-a.run||b.rate-a.rate||nameSort(a,b)).slice(0,5);
- const near=picked?[]:pool.filter(t=>!qualifies(t)).sort((a,b)=>b.rate-a.rate||a.shortfall-b.shortfall||b.run-a.run||nameSort(a,b)).slice(0,3);
+ const near=picked?[]:pool.filter(t=>t.count>0&&!qualifies(t)).sort((a,b)=>b.rate-a.rate||a.shortfall-b.shortfall||b.run-a.run||nameSort(a,b)).slice(0,3);
  const top=[...matched,...near];
  status.textContent=picked&&matched[0]
    ? ((!matched[0].eligible?'Fewer verified games than the selected window. ':'')+(matched[0].match?'':'No Week '+data.week+' game (bye).'))
    : !matched.length&&near.length?'No results reached '+min+'%. Showing the closest.':'';
  list.replaceChildren();
- if(!top.length){list.append(element('p','Not enough verified games for this filter.','streak-empty'));return;}
+ if(!top.length){list.append(element('p',pool.length?'No results':'Not enough verified games for this filter.','streak-empty'));return;}
  top.forEach((t,j)=>{
   const closest=j>=matched.length;
   if(closest&&j===matched.length)list.append(element('li','Next '+near.length+' closest','streak-section-label'));
